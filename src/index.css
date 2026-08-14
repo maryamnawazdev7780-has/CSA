@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --color-primary: #050816;
+  --color-secondary: #0B1220;
+  --color-surface: #111827;
+  --color-accent: #60A5FA;
+  --color-primary-blue: #2563EB;
+  --color-secondary-blue: #3B82F6;
+  --color-text: #FFFFFF;
+  --color-text-body: #D1D5DB;
+  --color-text-muted: #94A3B8;
+  --color-border: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] {
+  --color-primary: #ffffff;
+  --color-secondary: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================
+   GLOBAL LIGHT THEME FIX (READABILITY & CONTRAST)
+   ========================================= */
+
+/* 1. Remove Glassmorphism, Blurs & Opacity Overlays */
+[data-theme="light"] *,
+.admin-scope[data-admin-theme="light"] * {
+  backdrop-filter: none !important;
+}
+
+[data-theme="light"] .mix-blend-screen,
+[data-theme="light"] .mix-blend-multiply,
+[data-theme="light"] [class*="blur-["],
+[data-theme="light"] .opacity-0,
+[data-theme="light"] .bg-gradient-to-t.from-primary {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* 2. Fix Card & Container Backgrounds */
+[data-theme="light"] .bg-white\/5,
+[data-theme="light"] .bg-white\/10,
+[data-theme="light"] .bg-white\/20,
+[data-theme="light"] .bg-primary\/20,
+[data-theme="light"] .bg-primary\/50,
+[data-theme="light"] .bg-primary\/80,
+[data-theme="light"] .bg-secondary\/50,
+[data-theme="light"] .dark\:bg-white\/5,
+[data-theme="light"] .dark\:bg-white\/10,
+[data-theme="light"] .bg-primary {
+  background-color: #ffffff !important;
+}
+
+[data-theme="light"] .bg-black\/50,
+[data-theme="light"] .bg-black\/60 {
+  background-color: rgba(15, 17, 32, 0.5) !important;
+}
+
+[data-theme="light"] .bg-secondary {
+  background-color: #f8fafc !important;
+}
+
+/* 3. Fix Typography Colors */
+/* Ensure buttons and colored links keep their white text, but regular text turns dark */
+[data-theme="light"] .text-white:not(button, button *, a[class*="bg-"], a[class*="bg-"] *, .bg-blue-600 *, .bg-indigo-600 *, .bg-accent *),
+[data-theme="light"] .text-gray-300:not(button, button *, a[class*="bg-"], a[class*="bg-"] *, .bg-blue-600 *, .bg-indigo-600 *, .bg-accent *),
+[data-theme="light"] .text-gray-400:not(button, button *, a[class*="bg-"], a[class*="bg-"] *, .bg-blue-600 *, .bg-indigo-600 *, .bg-accent *) {
+  color: #111827 !important;
+}
+
+[data-theme="light"] .text-gray-500,
+[data-theme="light"] .text-white\/60,
+[data-theme="light"] .text-white\/70,
+[data-theme="light"] .text-white\/20 {
+  color: #374151 !important;
+}
+
+/* 4. Fix Borders */
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/20,
+[data-theme="light"] .border-gray-200 {
+  border-color: #e5e7eb !important;
+}
+
+/* 5. Fix Hover States */
+[data-theme="light"] .hover\:bg-white\/10:hover,
+[data-theme="light"] .hover\:bg-white\/5:hover {
+  background-color: #eff6ff !important;
+}
+
+/* 6. Form Readability */
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-color: #e5e7eb !important;
+}
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+.admin-scope[data-admin-theme="light"] .text-slate-100,
+.admin-scope[data-admin-theme="light"] .text-slate-200,
+.admin-scope[data-admin-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+.admin-scope[data-admin-theme="light"] .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.admin-scope[data-admin-theme="light"] .border-white\/10,
+.admin-scope[data-admin-theme="light"] .border-white\/15,
+.admin-scope[data-admin-theme="light"] .border-white\/20 {
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+.admin-scope .admin-sidebar,
+.admin-scope .admin-main {
+  /* No backdrop filter in light mode */
+}
+
+.admin-scope[data-admin-theme="light"] {
+  --admin-page-bg: #f8fafc;
+  --admin-surface: #ffffff;
+  --admin-surface-soft: #f8fafc;
+  --admin-border: #e5e7eb;
+  --admin-text: #111827;
+  --admin-muted: #6b7280;
+}
+
+.admin-scope[data-admin-theme="light"] .bg-white\/10,
+.admin-scope[data-admin-theme="light"] .bg-secondary,
+.admin-scope[data-admin-theme="light"] .bg-secondary\/95 {
+  background-color: #f1f5f9 !important;
+}
+
+.admin-scope[data-admin-theme="light"] .border-white\/10,
+.admin-scope[data-admin-theme="light"] .border-white\/15,
+.admin-scope[data-admin-theme="light"] .border-white\/20 {
+  border-color: #e2e8f0 !important;
+}
+
+.admin-scope[data-admin-theme="light"].admin-page {
+  background: var(--admin-page-bg);
+}
+
+.admin-scope[data-admin-theme="light"] .admin-sidebar,
+.admin-scope[data-admin-theme="light"] .admin-main {
+  background-color: var(--admin-surface) !important;
+  border-color: var(--admin-border) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+}
+
+.admin-scope[data-admin-theme="light"] h1,
+.admin-scope[data-admin-theme="light"] h2,
+.admin-scope[data-admin-theme="light"] h3,
+.admin-scope[data-admin-theme="light"] h4,
+.admin-scope[data-admin-theme="light"] p,
+.admin-scope[data-admin-theme="light"] span,
+.admin-scope[data-admin-theme="light"] label,
+.admin-scope[data-admin-theme="light"] th,
+.admin-scope[data-admin-theme="light"] td {
+  color: var(--admin-text);
+}
+
+.admin-scope[data-admin-theme="light"] .text-white:not(button, button *, a[class*="bg-"], .bg-blue-600 *, .bg-indigo-600 *),
+.admin-scope[data-admin-theme="light"] .text-gray-300:not(button, button *, a[class*="bg-"], .bg-blue-600 *, .bg-indigo-600 *),
+.admin-scope[data-admin-theme="light"] .text-gray-400:not(button, button *, a[class*="bg-"], .bg-blue-600 *, .bg-indigo-600 *),
+.admin-scope[data-admin-theme="light"] .text-gray-500,
+.admin-scope[data-admin-theme="light"] .text-slate-300,
+.admin-scope[data-admin-theme="light"] .text-slate-200 {
+  color: var(--admin-text) !important;
+}
+
+.admin-scope[data-admin-theme="light"] .bg-primary {
+  background-color: var(--admin-surface-soft) !important;
+}
+
+.admin-scope[data-admin-theme="light"] .bg-secondary\/95 {
+  background-color: var(--admin-surface) !important;
+}
+
+.admin-scope[data-admin-theme="light"] .hover\:bg-white\/10:hover {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+.admin-scope[data-admin-theme="light"] input:not([type='checkbox']),
+.admin-scope[data-admin-theme="light"] textarea,
+.admin-scope[data-admin-theme="light"] select {
+  background-color: #ffffff !important;
+  color: var(--admin-text) !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: none !important;
+}
+
+.admin-scope[data-admin-theme="light"] input::placeholder,
+.admin-scope[data-admin-theme="light"] textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+.admin-scope[data-admin-theme="light"] input:focus,
+.admin-scope[data-admin-theme="light"] textarea:focus,
+.admin-scope[data-admin-theme="light"] select:focus {
+  outline: none;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.admin-scope[data-admin-theme="light"] table thead {
+  background-color: #f1f6ff !important;
+}
+
+.admin-scope[data-admin-theme="light"] table tbody tr:hover {
+  background-color: rgba(56, 189, 248, 0.07);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
